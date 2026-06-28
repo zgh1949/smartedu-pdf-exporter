@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "SmartEdu PDF Exporter",
+  "version": "0.1.0",
+  "description": "Detects PDF.js documents on basic.smartedu.cn and exports the PDF already loaded in the browser.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://basic.smartedu.cn/*"
+  ],
+  "action": {
+    "default_title": "导出 SmartEdu PDF",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://basic.smartedu.cn/pdfjs/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "page-bridge.js"
+      ],
+      "matches": [
+        "https://basic.smartedu.cn/*"
+      ]
+    }
+  ]
+}
